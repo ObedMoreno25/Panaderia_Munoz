@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Iniciar sesión — Panadería Muñoz</title>
+  <link rel="stylesheet" href="../css/estilos.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Poppins:wght@400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+</head>
+<body class="login-body">
+
+  <!-- (Opcional) Header mini con logo a Inicio -->
+   <header>
+        <nav class="navbar">
+            <!-- Logo -->
+            <img src="../assets/img/logo2.jpg" style="height: 70px; border-radius: 50%;">
+            <a style="font-family:'Great Vibes', cursive; font-size: 2rem;" href="index.html" class="logo"> Panadería
+                Muñoz
+            </a>
+
+
+            <!-- Botón hamburguesa (móvil) -->
+            <button class="menu-toggle" aria-label="Abrir menú">☰</button>
+
+            <!-- Enlaces -->
+            <div class="nav-links">
+                <a href="/paginas/index.html">Inicio</a>
+                <a href="/paginas/catalogo.html">Catálogo</a>
+                <a href="/paginas/pedidos.html">Pedidos</a>
+                <a href="/paginas/administracion.html">Administración</a>
+                <a href="/paginas/contacto.html">Contacto</a>
+                <a href="/paginas/comentarios.html">Comentarios</a>
+                <button class="login-btn" onclick="location.href='login.html'">
+                    Iniciar sesión
+                </button>
+            </div>
+        </nav>
+    </header>
+
+  <main class="login-wrapper">
+    <section class="login-card" aria-label="Formulario de inicio de sesión">
+      <div class="login-card__head">
+        <h1>Iniciar sesión</h1>
+        <p>Bienvenido de nuevo. Ingresa tus datos para continuar.</p>
+      </div>
+
+      <form class="login-form" id="loginForm" novalidate>
+        <div class="form-group">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="username" placeholder="tu@correo.com" required>
+          <small class="error" id="emailError" aria-live="polite"></small>
+        </div>
+
+        <div class="form-group">
+          <label for="password">Contraseña</label>
+          <div class="password-field">
+            <input id="password" name="password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+            <button type="button" class="toggle-pass" aria-label="Mostrar u ocultar contraseña">👁</button>
+          </div>
+          <small class="error" id="passwordError" aria-live="polite"></small>
+        </div>
+
+        <div class="form-row">
+          <label class="check">
+            <input type="checkbox" id="remember" name="remember">
+            <span>Recordarme</span>
+          </label>
+          <a class="link" href="./recuperar.html">¿Olvidaste tu contraseña?</a>
+        </div>
+
+        <button class="btn btn--full" type="submit">Entrar</button>
+
+        <p class="login-alt">
+          ¿No tienes cuenta?
+          <a class="link" href="./registro.html">Crear una cuenta</a>
+        </p>
+      </form>
+    </section>
+  </main>
+
+  <script src="../js/main.js"></script>
+  <script>
+    // Mostrar/ocultar contraseña
+    document.querySelector('.toggle-pass')?.addEventListener('click', (e) => {
+      const input = document.getElementById('password');
+      const isPass = input.type === 'password';
+      input.type = isPass ? 'text' : 'password';
+      e.currentTarget.textContent = isPass ? '🙈' : '👁';
+      input.focus();
+    });
+
+    // Validación mínima en cliente (opcional)
+    document.getElementById('loginForm').addEventListener('submit', (e) => {
+      const email = document.getElementById('email');
+      const pass = document.getElementById('password');
+      const emailErr = document.getElementById('emailError');
+      const passErr = document.getElementById('passwordError');
+
+      let ok = true;
+      emailErr.textContent = '';
+      passErr.textContent = '';
+
+      if (!email.value.trim()) {
+        emailErr.textContent = 'Ingresa tu correo.';
+        ok = false;
+      } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.value)) {
+        emailErr.textContent = 'Correo inválido.';
+        ok = false;
+      }
+      if (!pass.value.trim()) {
+        passErr.textContent = 'Ingresa tu contraseña.';
+        ok = false;
+      }
+
+      if (!ok) e.preventDefault();
+      // Si todo OK, aquí harías fetch/submit real al backend.
+    });
+  </script>
+</body>
+</html>
